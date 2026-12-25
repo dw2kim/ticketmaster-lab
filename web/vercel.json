@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/demo/:path+", "destination": "https://ticketmaster-api.daewonstudio.com/demo/:path+" },
+    { "source": "/events/:path+", "destination": "https://ticketmaster-api.daewonstudio.com/events/:path+" },
+    { "source": "/bookings/:path+", "destination": "https://ticketmaster-api.daewonstudio.com/bookings/:path+" }
+  ]
+}
