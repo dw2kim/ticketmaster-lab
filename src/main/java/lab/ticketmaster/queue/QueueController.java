@@ -1,5 +1,6 @@
 package lab.ticketmaster.queue;
 
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -14,8 +15,11 @@ import org.springframework.web.bind.annotation.RestController;
  *
  * Clients poll GET every few seconds. The design pushes updates with SSE instead; polling
  * keeps the lab small, and the server tells clients how long to wait (estimatedWaitSeconds).
+ *
+ * Only there when queue.enabled=true: otherwise nobody is let in and the line would only grow.
  */
 @RestController
+@ConditionalOnProperty(name = "queue.enabled", havingValue = "true")
 public class QueueController {
 
     private final WaitingRoom room;

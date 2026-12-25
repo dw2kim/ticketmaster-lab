@@ -1,6 +1,7 @@
 package lab.ticketmaster;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.util.List;
 
@@ -9,7 +10,9 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
+import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.simple.JdbcClient;
+import org.springframework.web.server.ResponseStatusException;
 
 import lab.ticketmaster.booking.HoldStore;
 import lab.ticketmaster.demo.DemoConcerts;
@@ -82,6 +85,23 @@ class DemoTest {
         assertThat(count("SELECT count(*) FROM bookings WHERE id = " + letGo.bookingId())).isZero();
         assertThat(seats(fresh, "available")).isEqualTo(20);
         assertThat(count("SELECT count(*) FROM events WHERE id IN (1, 2)")).isEqualTo(2); // the seed stays
+    }
+
+    /** Otherwise anybody with a loop could fill the disk of a small server. */
+    @Test
+    void thereIsALimitToDemoConcerts() {
+        db.sql("""
+                INSERT INTO events (name, description, venue_name, performer_name, starts_at, demo_created_at)
+                SELECT 'Full', '', 'Small Hall', 'Nobody', now(), now() FROM generate_series(1, :max)
+                """).param("max", DemoConcerts.MAX_CONCERTS).update();
+
+        assertThatThrownBy(concerts::create)
+                .isInstanceOfSatisfying(ResponseStatusException.class,
+                        e -> assertThat(e.getStatusCode()).isEqualTo(HttpStatus.TOO_MANY_REQUESTS));
+
+        makeOld();
+        concerts.deleteOld();
+        assertThat(seats(concerts.create(), "available")).isEqualTo(20); // room again after the cleanup
     }
 
     private void makeOld() {

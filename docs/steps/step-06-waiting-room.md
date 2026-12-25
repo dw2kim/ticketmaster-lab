@@ -260,6 +260,7 @@ docker compose down -v
 | --- | --- | --- |
 | `curl: (7) Failed to connect` | The app is not running | Start it in Terminal 1, wait for `Started` |
 | `404` on `/events/1/queue` | Old code: wrong branch | `git checkout step-06-waiting-room`, restart the app |
+| `404` on `/events/1/queue`, on `main` | The waiting room is off | Start the app with `queue.enabled=true` |
 | `403` on reserve | Waiting room is on and you were not let in | Join, then wait until `admitted` is `true` |
 | `409` on reserve after being let in | The seat is taken from an earlier try | Run the two reset commands (Part A, step 0) |
 | `release version 25 not supported` | Java is not 25 | See `java -version`; fix `JAVA_HOME` |
