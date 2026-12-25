@@ -6,10 +6,12 @@ import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
 import org.springframework.core.io.ClassPathResource;
+import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 
 /**
  * Web demo: a fresh 20-seat concert for each visitor (ADR-0013).
@@ -21,6 +23,9 @@ import org.springframework.transaction.annotation.Transactional;
 public class DemoConcerts {
 
     static final int SEATS = 20;
+
+    /** Concerts are public and free to make, so there must be a limit, or a loop could fill the disk. */
+    public static final int MAX_CONCERTS = 5000;
 
     record Show(String artist, String tour) {}
 
@@ -40,6 +45,13 @@ public class DemoConcerts {
     /** A random show from demo/concerts.txt, a month from now, seats A1..A20, all available. Returns its event id. */
     @Transactional
     public long create() {
+        long live = db.sql("SELECT count(*) FROM events WHERE demo_created_at IS NOT NULL")
+                .query(Long.class)
+                .single();
+        if (live >= MAX_CONCERTS) {
+            throw new ResponseStatusException(HttpStatus.TOO_MANY_REQUESTS,
+                    "too many demo concerts right now; old ones are deleted after a day");
+        }
         Show show = shows.get(ThreadLocalRandom.current().nextInt(shows.size()));
         long eventId = db.sql("""
                 INSERT INTO events (name, description, venue_name, performer_name, starts_at, demo_created_at)

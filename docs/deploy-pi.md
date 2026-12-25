@@ -81,5 +81,7 @@ Expected: `{"groups":["liveness","readiness"],"status":"UP"}`.
 - `EVENT_RENAME_ENABLED=false`: `PUT /events/{id}` answers 405, so visitors cannot rename events.
 - The app's service is called `ticketmaster`, not `app`. chatgpt-lab's app is called `app` on the
   shared network; two with the same name would get each other's visitors.
+- At most 5,000 demo concerts at a time (then 429), and no waiting-room endpoints, so a script
+  cannot fill the disk or Redis with them. There is no rate limit per visitor.
 - No backups. Demo data only; demo concerts are deleted after a day.
 - To stop: `docker compose down` in `~/labs/ticketmaster-lab`. `down -v` also deletes the data.

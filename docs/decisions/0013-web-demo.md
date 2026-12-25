@@ -23,7 +23,8 @@ inside the app. In the app, a visitor sends one request and the network does not
 ## Decision
 
 - `POST /demo/events` makes a concert with 20 seats. Its id is in the page address, so a second
-  tab with the same address is a second buyer. Deleted after a day (hourly job).
+  tab with the same address is a second buyer. Deleted after a day (hourly job). At most 5,000
+  at a time, then 429: the endpoint is public, and a loop must not fill the disk.
 - The name is picked at random from `src/main/resources/demo/concerts.txt` (30 well-known
   tours). The page says the shows are made up.
 - `POST /demo/rush` makes a concert and runs 200 virtual threads through the normal reserve and
