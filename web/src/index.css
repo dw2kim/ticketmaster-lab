@@ -47,7 +47,6 @@ button.buy:disabled, button.secondary:disabled { opacity: 0.6; cursor: wait; }
 .prize { padding: 7px 10px; background: #fde68a; border: 2px solid #b45309; color: #713f12; border-radius: 10px 10px 5px 5px; }
 .left { animation: from-left 2.4s ease-in-out infinite; }
 .right { animation: from-right 2.4s ease-in-out infinite; }
-.calm * { animation: none; }
 @keyframes from-left { 0%, 60%, 100% { transform: translateX(-14px); } 30% { transform: translateX(14px); } }
 @keyframes from-right { 0%, 60%, 100% { transform: translateX(14px); } 30% { transform: translateX(-14px); } }
 @keyframes pulse { 0%, 30% { outline: 0 solid rgb(209 18 67 / 0.4); } 100% { outline: 14px solid rgb(209 18 67 / 0); } }
