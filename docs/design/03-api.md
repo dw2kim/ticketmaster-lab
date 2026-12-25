@@ -50,6 +50,10 @@ With `queue.enabled=true`, booking endpoints return 403 unless the user was admi
 Payment is faked inside confirm; there is no webhook yet. Confirm is already idempotent, which
 is what a webhook needs. The design's full version is below.
 
+`POST /bookings/{bookingId}/cancel` lets a hold go before it runs out (added for the web demo:
+click your held seat again). The seat is free at once and the booking becomes `cancelled`.
+Idempotent; 409 if already paid.
+
 
 ```http
 POST /bookings/reserve   { "eventId": "...", "ticketIds": ["..."] }    ->  { bookingId, expiresAt }

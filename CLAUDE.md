@@ -159,5 +159,8 @@ docker compose exec -T postgres psql -U lab -d ticketmaster < load/outbox.sql   
 docker run --rm -i -e BASE_URL=http://host.docker.internal:8080 -e ES_URL=http://host.docker.internal:9200 grafana/k6 run - < load/sync.js   # step 10: sync lag, lost changes
 ```
 
+Web demo (ADR-0013): `npm --prefix web install` once, then `npm --prefix web run dev` (page on
+:5173, needs the app on :8080). `web/` and the `demo` package are a showcase, not a lab step.
+
 Tests start their own Postgres and Redis (and Elasticsearch for `ElasticSearchTest`). Code lives in `src/main/java/lab/ticketmaster/{event,search,booking,queue}`; migrations in
 `src/main/resources/db/migration`.
