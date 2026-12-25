@@ -1,5 +1,6 @@
 package lab.ticketmaster.event;
 
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -10,8 +11,10 @@ import org.springframework.web.server.ResponseStatusException;
 /**
  * Step 10: PUT /events/{id} {"name":"..."} renames an event (to create changes to sync).
  * No login: this is a lab. See EventUpdates.
+ * The public demo turns it off (event.rename-enabled=false), or any visitor could rename events.
  */
 @RestController
+@ConditionalOnProperty("event.rename-enabled")
 public class EventUpdateController {
 
     public record Rename(String name) {}

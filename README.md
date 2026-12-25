@@ -25,6 +25,28 @@ this same problem with childcare rules on top.
 
 Each step: one idea, short notes in `docs/steps/`, and three "what to understand" bullets at the end.
 
+## Web demo
+
+One page for visitors: take a seat, race yourself from a second tab, send 200 buyers for 20
+seats. Code in [`web/`](web/), decision in
+[ADR-0013](docs/decisions/0013-web-demo.md).
+
+```bash
+docker compose up -d postgres redis   # Terminal 1
+```
+
+```bash
+./mvnw spring-boot:run   # Terminal 1: the app on :8080
+```
+
+```bash
+npm --prefix web install   # Terminal 2: once
+```
+
+```bash
+npm --prefix web run dev   # Terminal 2: the page on http://localhost:5173
+```
+
 ## Deploy
 
 Runs on Render (app + managed Postgres + managed Redis, no Elasticsearch), with GitHub Actions

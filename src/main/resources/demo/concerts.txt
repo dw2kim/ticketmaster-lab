@@ -1,0 +1,32 @@
+# Web demo: each new concert picks one of these at random (DemoConcerts).
+# One per line: artist | tour. Popular tours of the last years; the demo shows are made up.
+BTS | Arirang World Tour
+Bruno Mars | The Romantic Tour
+The Weeknd | After Hours Til Dawn
+Bad Bunny | DeBÍ TiRAR MáS FOToS
+Harry Styles | Together, Together
+Taylor Swift | The Eras Tour
+Coldplay | Music of the Spheres
+Ed Sheeran | Loop Tour
+Beyoncé | Cowboy Carter Tour
+Karol G | Viajando Por El Mundo
+AC/DC | Power Up Tour
+Noah Kahan | The Great Divide Tour
+BLACKPINK | Deadline World Tour
+Billie Eilish | Hit Me Hard and Soft
+Lady Gaga | The Mayhem Ball
+Kendrick Lamar & SZA | Grand National Tour
+Oasis | Live '25
+Dua Lipa | Radical Optimism Tour
+Ariana Grande | Eternal Sunshine Tour
+Sabrina Carpenter | Short n' Sweet Tour
+Olivia Rodrigo | GUTS World Tour
+Stray Kids | dominATE World Tour
+SEVENTEEN | Right Here World Tour
+TWICE | This Is For
+Drake | It's All a Blur
+Justin Bieber | Justice World Tour
+Shakira | Las Mujeres Ya No Lloran
+Metallica | M72 World Tour
+P!NK | Summer Carnival
+Elton John | Farewell Yellow Brick Road

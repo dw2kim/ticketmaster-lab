@@ -1,0 +1,115 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.55 system-ui, sans-serif; color: #1f2430; background: #f6f6f4; }
+main { max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 30px; line-height: 1.2; margin: 0 0 8px; text-wrap: balance; }
+h2 { font-size: 19px; margin: 0 0 8px; }
+p { margin: 0 0 12px; }
+a, button.link { color: #1d4ed8; }
+section { margin-top: 20px; padding: 20px; background: #fff; border: 1px solid #e3e3df; border-radius: 12px; }
+section > :last-child { margin-bottom: 0; }
+
+.hall { margin: 16px 0; }
+.stage { width: 60%; margin: 0 auto 16px; padding: 4px; text-align: center; font-size: 13px; color: #fff; background: #1f2430; border-radius: 4px 4px 40px 40px; }
+.seats { display: grid; grid-template-columns: repeat(10, 1fr); gap: 8px; }
+.seat { height: 44px; padding: 0; font: 600 14px system-ui, sans-serif; border: 2px solid; border-radius: 10px 10px 5px 5px; }
+.available { background: #fff; border-color: #16803c; color: #166534; }
+.held { background: #fde68a; border-color: #b45309; color: #713f12; }
+.bought { background: #16803c; border-color: #16803c; color: #fff; }
+.reserved { background: #e5e7eb; border-color: #9ca3af; border-style: dashed; color: #4b5563; }
+.booked { background: #6b7280; border-color: #6b7280; color: #fff; }
+button.available, button.held, button.reserved { cursor: pointer; }
+button.held:hover:enabled { background: #fcd34d; }
+button.available:hover:enabled { background: #dcfce7; }
+button.available:disabled, button.held:disabled { opacity: 0.5; cursor: wait; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 14px 0 0; padding: 0; list-style: none; font-size: 13px; color: #4b5563; }
+.legend li { display: flex; align-items: center; gap: 6px; }
+.dot { width: 14px; height: 14px; border: 2px solid; border-radius: 4px; }
+
+.mine { margin: 0 0 16px; padding: 0; list-style: none; }
+.mine li { display: flex; align-items: center; gap: 12px; min-height: 52px; border-bottom: 1px solid #eee; }
+.mine b { min-width: 34px; }
+.mine button { margin-left: auto; }
+.time { font-variant-numeric: tabular-nums; }
+
+button.buy { padding: 8px 18px; font: 600 15px system-ui, sans-serif; color: #fff; background: #16803c; border: 0; border-radius: 8px; cursor: pointer; }
+button.buy:hover:enabled { background: #166534; }
+button.secondary { padding: 10px 18px; font: 600 16px system-ui, sans-serif; color: #1f2430; background: #fff; border: 2px solid #1f2430; border-radius: 8px; cursor: pointer; }
+button.secondary:hover:enabled { background: #f3f4f6; }
+button.buy:disabled, button.secondary:disabled { opacity: 0.6; cursor: wait; }
+
+/* The main thing to click: two buyers bump into one seat above one big button. */
+.versus { margin: 16px 0; padding: 20px 16px 14px; text-align: center; background: #fff1f2; border: 2px solid #fecdd3; border-radius: 12px; }
+.versus p { margin: 10px 0 0; font-size: 14px; color: #4b5563; }
+.cta { display: inline-block; padding: 15px 26px; font-size: 18px; font-weight: 700; color: #fff; background: #d11243; border-radius: 999px; text-decoration: none; box-shadow: 0 4px 14px rgb(209 18 67 / 0.35); animation: pulse 2.4s ease-out infinite; }
+.cta:hover { background: #b00e38; }
+.race { display: flex; justify-content: center; align-items: center; gap: 18px; margin-bottom: 16px; font-weight: 600; font-size: 14px; }
+.who { width: 84px; padding: 5px 0; color: #fff; background: #1f2430; border-radius: 999px; }
+.prize { padding: 7px 10px; background: #fde68a; border: 2px solid #b45309; color: #713f12; border-radius: 10px 10px 5px 5px; }
+.left { animation: from-left 2.4s ease-in-out infinite; }
+.right { animation: from-right 2.4s ease-in-out infinite; }
+@keyframes from-left { 0%, 60%, 100% { transform: translateX(-14px); } 30% { transform: translateX(14px); } }
+@keyframes from-right { 0%, 60%, 100% { transform: translateX(14px); } 30% { transform: translateX(-14px); } }
+@keyframes pulse { 0%, 30% { outline: 0 solid rgb(209 18 67 / 0.4); } 100% { outline: 14px solid rgb(209 18 67 / 0); } }
+@media (prefers-reduced-motion: reduce) { .versus * { animation: none; } }
+
+details { margin-top: 20px; padding: 14px 20px; background: #fff; border: 1px solid #e3e3df; border-radius: 12px; }
+summary { font-weight: 600; cursor: pointer; }
+details[open] summary { margin-bottom: 12px; }
+details li { margin: 6px 0; }
+footer { margin-top: 20px; }
+button.link { color: #1d4ed8; }
+section { margin-top: 20px; padding: 20px; background: #fff; border: 1px solid #e3e3df; border-radius: 12px; }
+section > :last-child { margin-bottom: 0; }
+
+.hall { margin: 16px 0; }
+.stage { width: 60%; margin: 0 auto 16px; padding: 4px; text-align: center; font-size: 13px; color: #fff; background: #1f2430; border-radius: 4px 4px 40px 40px; }
+.seats { display: grid; grid-template-columns: repeat(10, 1fr); gap: 8px; }
+.seat { height: 44px; padding: 0; font: 600 14px system-ui, sans-serif; border: 2px solid; border-radius: 10px 10px 5px 5px; }
+.available { background: #fff; border-color: #16803c; color: #166534; }
+.held { background: #fde68a; border-color: #b45309; color: #713f12; }
+.bought { background: #16803c; border-color: #16803c; color: #fff; }
+.reserved { background: #e5e7eb; border-color: #9ca3af; border-style: dashed; color: #4b5563; }
+.booked { background: #6b7280; border-color: #6b7280; color: #fff; }
+button.available, button.held, button.reserved { cursor: pointer; }
+button.held:hover:enabled { background: #fcd34d; }
+button.available:hover:enabled { background: #dcfce7; }
+button.available:disabled, button.held:disabled { opacity: 0.5; cursor: wait; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 14px 0 0; padding: 0; list-style: none; font-size: 13px; color: #4b5563; }
+.legend li { display: flex; align-items: center; gap: 6px; }
+.dot { width: 14px; height: 14px; border: 2px solid; border-radius: 4px; }
+
+.mine { margin: 0 0 16px; padding: 0; list-style: none; }
+.mine li { display: flex; align-items: center; gap: 12px; min-height: 52px; border-bottom: 1px solid #eee; }
+.mine b { min-width: 34px; }
+.mine button { margin-left: auto; }
+.time { font-variant-numeric: tabular-nums; }
+
+button.primary { padding: 8px 14px; font: 600 15px system-ui, sans-serif; color: #fff; background: #1d4ed8; border: 0; border-radius: 8px; cursor: pointer; }
+button.primary:hover:enabled { background: #1e40af; }
+button.primary:disabled { opacity: 0.6; cursor: wait; }
+button.big { padding: 12px 20px; font-size: 16px; }
+button.link { background: none; border: 0; padding: 0; font: inherit; text-decoration: underline; cursor: pointer; }
+:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+
+.score { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0 8px; }
+.score.old { opacity: 0.4; }
+.score div { display: flex; flex-direction: column-reverse; padding: 12px; background: #f6f6f4; border-radius: 8px; }
+.score dt { font-size: 14px; color: #4b5563; }
+.score dd { margin: 0; font-size: 34px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.score .win { background: #dcfce7; }
+.score .lose { background: #fee2e2; }
+
+.notice { margin: 12px 0; padding: 8px 12px; border-radius: 8px; background: #fef9c3; }
+.notice.bad { background: #fee2e2; }
+.notice.good { background: #dcfce7; }
+.hint { font-size: 14px; color: #5b6170; }
+pre { margin: 0 0 12px; padding: 12px; overflow-x: auto; font-size: 13px; line-height: 1.5; background: #1f2430; color: #f3f4f6; border-radius: 8px; }
+ul { padding-left: 20px; }
+
+@media (max-width: 560px) {
+  h1 { font-size: 25px; }
+  section { padding: 16px; }
+  .seats { grid-template-columns: repeat(5, 1fr); }
+  .score { gap: 8px; }
+  .score dd { font-size: 27px; }
+}

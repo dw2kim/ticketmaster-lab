@@ -99,6 +99,39 @@ class HoldTest {
     }
 
     @Test
+    void cancelFreesTheSeatForTheNextBuyer() {
+        var ana = holds.reserve(1, "ana", List.of(1L));
+        assertThat(holds.cancel(ana.bookingId(), "ana").status()).isEqualTo("cancelled");
+        assertThat(holds.cancel(ana.bookingId(), "ana").status()).isEqualTo("cancelled"); // twice: same
+
+        var ben = holds.reserve(1, "ben", List.of(1L)); // no need to wait 10 minutes
+        assertThatThrownBy(() -> holds.confirm(ana.bookingId(), "ana")).hasMessageContaining("409");
+        assertThat(holds.confirm(ben.bookingId(), "ben").status()).isEqualTo("confirmed");
+    }
+
+    @Test
+    void onlyTheHolderCanCancelAndNotAfterPaying() {
+        var ana = holds.reserve(1, "ana", List.of(1L));
+        assertThatThrownBy(() -> holds.cancel(ana.bookingId(), "ben")).hasMessageContaining("404");
+
+        holds.confirm(ana.bookingId(), "ana");
+        assertThatThrownBy(() -> holds.cancel(ana.bookingId(), "ana")).hasMessageContaining("409");
+        assertThat(status(1)).isEqualTo("booked");
+    }
+
+    @Test
+    void lateCancelDoesNotTouchTheNextBuyersHold() {
+        var ana = holds.reserve(1, "ana", List.of(1L));
+        expireAllHolds();
+        var ben = holds.reserve(1, "ben", List.of(1L));
+
+        holds.cancel(ana.bookingId(), "ana");
+
+        assertThat(status(1)).isEqualTo("reserved");
+        assertThat(holds.confirm(ben.bookingId(), "ben").status()).isEqualTo("confirmed");
+    }
+
+    @Test
     void twoHundredBuyersReservingAtOnceGetExactlyTwentyHolds() throws Exception {
         CountDownLatch startGun = new CountDownLatch(1);
         AtomicInteger held = new AtomicInteger();

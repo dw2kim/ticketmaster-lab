@@ -164,6 +164,36 @@ public class RedisHolds implements Holds {
         return new Confirmed(bookingId, "confirmed");
     }
 
+    @Override
+    @Transactional
+    public Cancelled cancel(long bookingId, String userId) {
+        String status = db.sql("SELECT status FROM bookings WHERE id = :id AND user_id = :userId FOR UPDATE")
+                .param("id", bookingId).param("userId", userId)
+                .query(String.class)
+                .optional()
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "no such booking"));
+        if (status.equals("confirmed")) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "already paid");
+        }
+        if (!status.equals("in_progress")) {
+            return new Cancelled(bookingId, status); // cancelled or expired before: nothing to free
+        }
+
+        record Seat(long id, long eventId) {}
+        List<Seat> seats = db.sql("""
+                SELECT id, event_id FROM tickets
+                 WHERE id = ANY (SELECT unnest(ticket_ids) FROM bookings WHERE id = :id)
+                """).param("id", bookingId).query(Seat.class).list();
+        for (Seat seat : seats) {
+            // Not our lock any more? Then the seat map entry is the next buyer's: leave both.
+            if (releaseIfOurs(seat.id(), bookingId)) {
+                redis(() -> redis.opsForZSet().remove(heldKey(seat.eventId()), Long.toString(seat.id())));
+            }
+        }
+        db.sql("UPDATE bookings SET status = 'cancelled' WHERE id = :id").param("id", bookingId).update();
+        return new Cancelled(bookingId, "cancelled");
+    }
+
     /** Held seats for the seat map. If Redis is down, show none held (seats look free). */
     @Override
     public Set<Long> heldNow(long eventId) {
@@ -184,16 +214,18 @@ public class RedisHolds implements Holds {
         throw new HoldExpiredException();
     }
 
-    /** Delete the lock only if it is still ours (a new buyer may hold it now). */
-    private void releaseIfOurs(long ticketId, long bookingId) {
+    /** Delete the lock only if it is still ours (a new buyer may hold it now). True if it was. */
+    private boolean releaseIfOurs(long ticketId, long bookingId) {
         try {
             String key = lockKey(ticketId);
             if (Long.toString(bookingId).equals(redis.opsForValue().get(key))) {
                 redis.delete(key); // check-then-delete has a tiny gap; a Lua script would close it
+                return true;
             }
         } catch (DataAccessException redisDown) {
             // the TTL will clean it up
         }
+        return false;
     }
 
     /** Redis errors become 503, so the buyer sees "try again later", not a stack trace. */

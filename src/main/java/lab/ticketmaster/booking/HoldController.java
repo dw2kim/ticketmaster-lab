@@ -16,7 +16,8 @@ import lab.ticketmaster.queue.WaitingRoom;
  * Two-step booking (step 5):
  *   POST /bookings/reserve        {"eventId":1,"ticketIds":[...]}  -> 201 {bookingId, expiresAt}
  *   POST /bookings/{id}/confirm   (fake payment)                   -> 200 {bookingId, status}
- * Both need header X-User-Id. Where holds live is chosen with booking.hold-store (step 5b).
+ *   POST /bookings/{id}/cancel    (let the hold go)                -> 200 {bookingId, status}
+ * All need header X-User-Id. Where holds live is chosen with booking.hold-store (step 5b).
  */
 @RestController
 public class HoldController {
@@ -43,5 +44,11 @@ public class HoldController {
     public Holds.Confirmed confirm(@PathVariable long bookingId,
                                    @RequestHeader("X-User-Id") String userId) {
         return store.current().confirm(bookingId, userId);
+    }
+
+    @PostMapping("/bookings/{bookingId}/cancel")
+    public Holds.Cancelled cancel(@PathVariable long bookingId,
+                                  @RequestHeader("X-User-Id") String userId) {
+        return store.current().cancel(bookingId, userId);
     }
 }

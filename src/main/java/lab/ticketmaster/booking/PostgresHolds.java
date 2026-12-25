@@ -145,6 +145,33 @@ public class PostgresHolds implements Holds {
         return new Confirmed(bookingId, "confirmed");
     }
 
+    @Override
+    @Transactional
+    public Cancelled cancel(long bookingId, String userId) {
+        // Same lock order as confirm (booking, then tickets): if both arrive at once, one waits.
+        String status = db.sql("SELECT status FROM bookings WHERE id = :id AND user_id = :userId FOR UPDATE")
+                .param("id", bookingId)
+                .param("userId", userId)
+                .query(String.class)
+                .optional()
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "no such booking"));
+        if (status.equals("confirmed")) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "already paid");
+        }
+        if (!status.equals("in_progress")) {
+            return new Cancelled(bookingId, status); // cancelled or expired before: nothing to free
+        }
+
+        // A seat that someone else took after our hold ran out has THEIR booking_id: not touched.
+        db.sql("""
+                UPDATE tickets
+                   SET status = 'available', reserved_until = NULL, booking_id = NULL, version = version + 1
+                 WHERE booking_id = :id AND status = 'reserved'
+                """).param("id", bookingId).update();
+        db.sql("UPDATE bookings SET status = 'cancelled' WHERE id = :id").param("id", bookingId).update();
+        return new Cancelled(bookingId, "cancelled");
+    }
+
     /** Postgres holds are already in the tickets table; the seat map reads them from there. */
     @Override
     public Set<Long> heldNow(long eventId) {
