@@ -2,7 +2,7 @@
 # Lives on the Pi in ~/labs/ticketmaster-lab, next to a .env file with DB_PASSWORD (never commit it).
 name: ticketmaster-lab
 
-# The Pi also runs other things (chatgpt-lab, Pi-hole), so every service has a limit.
+# The Pi also runs other things (such as chatgpt-lab), so every service has a limit.
 x-common: &common
   restart: unless-stopped            # back after a crash or a reboot
   security_opt: ["no-new-privileges:true"]
